@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#5cc6d6">
+<title>脱力キャリア診断</title>
+<meta name="claude:search" content="がんばりすぎや自分を後回しにする働き方のクセを、12の質問で3分ほどでチェックできるWeb診断です。答えると6つのタイプのどれかと力み度、4つの傾向のバーが表示され、脱力のヒントが届きます。ターコイズとオレンジの、やわらかいデザインの性格診断・キャリア診断風のページです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1f23);--ink:light-dark(#13323a,#e9f7f9);--sub:light-dark(#4f6a70,#9fbfc5);--tq:light-dark(#5cc6d6,#1f6f7c);--tqd:light-dark(#0f7183,#7fdceb);--or:light-dark(#f59a23,#ffab3d);--ord:light-dark(#c96a00,#ffbe6b);--red:var(--or);--deep:var(--tqd);--pale:light-dark(#e8f7f9,#14353b);--line:light-dark(#cdebf0,#23464d);--card:light-dark(#fff,#132a2f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.mg{font-family:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif;line-height:1.2;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ord);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#start{background:#5cc6d6;color:#0f2a30}
+#start .wrap{display:grid;gap:8px;padding-block:36px 44px;text-align:center}
+#start .brand{font-size:14px;opacity:.9}
+#start h1{font-size:clamp(38px,9vw,54px);font-weight:900;letter-spacing:.02em}
+#start .lead{font-size:18px;margin:4px 0 0}
+#start svg{width:min(380px,88vw);height:auto;margin:10px auto 4px;display:block}
+.go{background:#f59a23;color:#1d1200;font-weight:700;font-size:19px;padding:16px 40px;border-radius:999px;min-height:56px;justify-self:center;box-shadow:0 6px 0 #c96a00;transition:transform .15s}
+.go:hover{transform:translateY(-2px)}
+#start h1{color:#0f2a30}
+#start .lead{font-weight:700}
+#start .meta{font-size:14px;opacity:.92;margin-top:6px}
+#about .wrap{padding-block:28px 36px;display:grid;gap:14px}
+#about h2{font-size:22px;color:var(--deep)}
+#about ul{margin:0;padding-left:1.2em}
+#about .note{font-size:13px;color:var(--sub)}
+</style>
+<section id="start">
+  <div class="wrap">
+    <div class="brand">キャリコン総研®</div>
+    <h1>脱力キャリア診断</h1>
+    <p class="lead">がんばりすぎのクセ、3分でチェック</p>
+    <svg viewBox="0 0 360 240" aria-hidden="true">
+      <defs>
+        <radialGradient id="eg" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#fff6e6"/><stop offset="1" stop-color="#f6dfb8"/></radialGradient>
+      </defs>
+      <circle cx="248" cy="92" r="70" fill="#f59a23"/>
+      <circle cx="248" cy="92" r="96" fill="none" stroke="#f59a23" stroke-width="2" opacity=".45"/>
+      <path d="M0 214 Q90 196 180 210 T360 206 V240 H0Z" fill="#45b3c4"/>
+      <line x1="54" y1="214" x2="54" y2="96" stroke="#0f2a30" stroke-width="4" stroke-linecap="round"/>
+      <line x1="306" y1="214" x2="306" y2="96" stroke="#0f2a30" stroke-width="4" stroke-linecap="round"/>
+      <path d="M54 104 Q180 200 306 104" fill="none" stroke="#0f2a30" stroke-width="2" opacity=".5"/>
+      <path d="M54 104 Q180 214 306 104 L306 112 Q180 222 54 112Z" fill="#ffffff" opacity=".95"/>
+      <g transform="translate(178 124) rotate(-74)">
+        <path d="M0 -50 C30 -50 44 -6 44 14 C44 40 24 54 0 54 C-24 54 -44 40 -44 14 C-44 -6 -30 -50 0 -50Z" fill="url(#eg)"/>
+      </g>
+      <g fill="none" stroke="#0f2a30" stroke-width="3" stroke-linecap="round">
+        <path d="M150 116 q7 6 14 0"/>
+        <path d="M174 110 q7 6 14 0"/>
+        <path d="M166 132 q5 3 10 -1"/>
+      </g>
+      <ellipse cx="148" cy="128" rx="7" ry="4" fill="#f59a23" opacity=".55"/>
+      <ellipse cx="194" cy="120" rx="7" ry="4" fill="#f59a23" opacity=".55"/>
+    </svg>
+    <button class="go" id="goBtn">診断をはじめる</button>
+    <div class="meta">全12問・約3分・登録不要</div>
+  </div>
+</section>
+<section id="about">
+  <div class="wrap">
+    <h2>こんな人におすすめ</h2>
+    <ul>
+      <li>いつも忙しいのに、なぜか満たされない</li>
+      <li>頼る・断る・任せるが苦手</li>
+      <li>気づけば自分のことはいつも後回し</li>
+    </ul>
+    <p>脱力とは、さぼることではありません。力の入れどころと抜きどころを選び、長く自分らしく働くための技術です。あなたの「力みのクセ」を6つのタイプで見てみましょう。</p>
+    <a href="https://www.amazon.co.jp/dp/4868510932" style="display:flex;gap:14px;align-items:center;background:var(--pale);border-radius:14px;padding:12px;color:inherit;text-decoration:none"><img src="cover.jpg" alt="書籍『脱力キャリア』表紙" width="64" height="94" style="width:64px;height:auto;border-radius:4px;flex:none"><span>この診断は、書籍<b style="color:var(--deep)">『脱力キャリア 自分を後回しにする働き方をやめよう』</b>の考え方をもとに作られています。</span></a>
+    <p class="note">監修：キャリコン総研® 代表 佐野真子（『脱力キャリア 自分を後回しにする働き方をやめよう』著者）<br>本診断は医学的な診断ではありません。働き方のクセを知るための目安としてお使いください。</p>
+  </div>
+</section>
+
+<style>
+#quiz{min-height:100svh;background:var(--pale);display:flex;flex-direction:column}
+#quiz .top{background:#5cc6d6;color:#0f2a30}
+#quiz .top .wrap{display:flex;align-items:center;gap:12px;padding-block:12px}
+#quiz .ttl{font-weight:700;font-family:"Zen Maru Gothic";flex:1}
+.back{background:rgba(255,255,255,.45);color:#0f2a30;border-radius:999px;padding:8px 16px;min-height:44px;font-size:15px}
+.back:disabled{opacity:.4;cursor:default}
+.bar{height:8px;background:#bfe9ef}
+.bar i{display:block;height:100%;background:#f59a23;transition:width .3s}
+#quiz .body{flex:1;display:flex;align-items:center}
+#quiz .body .wrap{width:100%;padding-block:32px 48px;display:grid;gap:26px}
+.qn{color:var(--deep);font-weight:700;font-size:15px}
+#qText{font-size:clamp(23px,5.4vw,32px);font-weight:700}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 18px;min-height:56px;text-align:left;font-size:17px;transition:border-color .15s,transform .15s}
+.opt:hover{border-color:var(--tq);transform:translateX(3px)}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--tqd);display:grid;place-items:center;font-size:13px;color:var(--tqd)}
+.opt.on{border-color:#f59a23;background:#f59a23;color:#1d1200}
+.opt.on b{background:#fff;border-color:#fff;color:#c96a00}
+</style>
+<section id="quiz" hidden>
+  <div class="top">
+    <div class="wrap"><button class="back" id="backBtn">← 戻る</button><span class="ttl">脱力キャリア診断</span><span id="count"></span></div>
+    <div class="bar"><i id="prog"></i></div>
+  </div>
+  <div class="body"><div class="wrap">
+    <div class="qn" id="qNum"></div>
+    <h2 id="qText"></h2>
+    <div class="opts" id="opts"></div>
+  </div></div>
+</section>
+
+<style>
+#result .hero{background:#5cc6d6;color:#0f2a30;text-align:center}
+#result .hero .wrap{padding-block:34px 40px;display:grid;gap:10px;justify-items:center}
+#result .kicker{font-size:15px;opacity:.92}
+#rName{font-size:clamp(34px,8vw,50px);font-weight:900}
+#rCatch{font-size:18px;margin:0}
+.gauge{width:min(300px,80vw);display:grid;gap:6px;margin-top:10px}
+.gauge .num{color:#0f2a30;font-family:"Zen Maru Gothic";font-weight:900;font-size:52px;line-height:1}
+.gauge .num small{font-size:20px}
+.gtrack{height:14px;border-radius:99px;background:rgba(255,255,255,.55);overflow:hidden}
+.gtrack i{display:block;height:100%;background:#f59a23;border-radius:99px;transition:width 1s}
+#result .sec{padding-block:30px;border-bottom:1px solid var(--line)}
+#result .sec .wrap{display:grid;gap:14px}
+#result h3{font-size:22px;color:var(--deep)}
+.dims{display:grid;gap:14px}
+.dim{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;align-items:center;gap:10px;font-size:15px}
+.dim .t{height:14px;background:var(--pale);border-radius:99px;overflow:hidden}
+.dim .t i{display:block;height:100%;background:var(--or);border-radius:99px;transition:width .8s}
+.dim.top b{color:var(--deep)}
+.dim span:last-child{text-align:right;font-weight:700}
+.list{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.list li{background:var(--pale);border-radius:14px;padding:12px 16px}
+.hints li{display:flex;gap:12px;align-items:flex-start}
+.hints li b{flex:none;background:#0f7183;color:#fff;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-size:14px}
+.msg{background:#f59a23;color:#1d1200;border-radius:20px;padding:22px;font-family:"Zen Maru Gothic";font-weight:700;font-size:19px;line-height:1.6}
+.share textarea{width:100%;font:15px/1.6 inherit;font-family:inherit;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);resize:vertical;min-height:120px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{background:#f59a23;color:#1d1200;font-weight:700;border-radius:999px;padding:12px 24px;min-height:48px}
+.btn.ghost{background:transparent;color:var(--tqd);border:2px solid var(--tq)}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.next div{border:2px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:6px;align-content:start}
+.next strong{font-family:"Zen Maru Gothic";font-size:17px;color:var(--deep)}
+.next p{margin:0;font-size:14px;color:var(--sub)}
+.next a{color:var(--deep);font-weight:700;overflow-wrap:anywhere}
+footer{padding:24px 20px 40px;text-align:center;font-size:13px;color:var(--sub)}
+</style>
+<section id="result" hidden>
+  <div class="hero"><div class="wrap">
+    <div class="kicker">あなたの脱力キャリアタイプは…</div>
+    <h2 id="rName"></h2>
+    <p id="rCatch"></p>
+    <div class="gauge"><div>力み度</div><div class="num"><span id="rPct">0</span><small>%</small></div><div class="gtrack"><i id="rBar" style="width:0"></i></div><div id="rLevel"></div></div>
+  </div></div>
+  <div class="sec"><div class="wrap"><h3>あなたの力みバランス</h3><div class="dims" id="rDims"></div></div></div>
+  <div class="sec"><div class="wrap"><h3>このタイプの特徴</h3><p id="rDesc" style="margin:0"></p><h3 style="font-size:18px">こんな「力みのサイン」はありませんか？</h3><ul class="list" id="rSigns"></ul></div></div>
+  <div class="sec"><div class="wrap"><h3>今日からできる脱力ヒント</h3><ul class="list hints" id="rHints"></ul><div class="msg" id="rMsg"></div><p style="margin:0">脱力のコツをもっと知りたい方は、書籍<a href="https://www.amazon.co.jp/dp/4868510932" style="color:var(--deep);font-weight:700">『脱力キャリア 自分を後回しにする働き方をやめよう』</a>でくわしく紹介しています。</p></div></div>
+  <div class="sec share"><div class="wrap"><h3>結果をシェアする</h3><textarea id="shareText" aria-label="シェア用テキスト"></textarea><div class="btns"><button class="btn" id="copyBtn">テキストをコピー</button><button class="btn ghost" id="retryBtn">もう一度診断する</button></div></div></div>
+  <style>
+  .book{background:var(--pale)}
+  .book .wrap{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:24px;align-items:center;padding-block:32px}
+  .book img{width:100%;height:auto;border-radius:6px;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+  .book .k{color:var(--deep);font-weight:700;font-size:14px}
+  .book h3{font-size:24px;color:var(--ink);margin:4px 0 8px}
+  .book p{margin:0 0 14px}
+  .book .btn{display:inline-block;text-decoration:none;color:#1d1200}
+  @media(max-width:520px){.book .wrap{grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px}.book h3{font-size:19px}.book p{font-size:15px}}
+  </style>
+  <div class="book"><div class="wrap">
+    <a href="https://www.amazon.co.jp/dp/4868510932"><img src="cover.jpg" alt="書籍『脱力キャリア 自分を後回しにする働き方をやめよう』表紙" width="600" height="880"></a>
+    <div><div class="k">この診断のもとになった本</div><h3>脱力キャリア<br><small style="font-size:.7em">自分を後回しにする働き方をやめよう</small></h3><p>「頑張る」から、「選び直す」へ。成果を出しつつ自分をすり減らさない働き方を、佐野真子が1冊にまとめました。セルバ出版。</p><a class="btn" href="https://www.amazon.co.jp/dp/4868510932">Amazonで見る</a></div>
+  </div></div>
+  <div class="sec"><div class="wrap"><h3>もっと脱力したい方へ</h3>
+    <div class="next">
+      <div><strong>YouTube「聞かせて佐野先生」</strong><p>毎週木曜配信。働き方やキャリアの悩みに答えます。</p><a href="https://www.youtube.com/@cariconsoken">キャリコン総研®ch を見る</a></div>
+      <div><strong>キャリア相談（オンライン可）</strong><p>結果をもとに、あなたに合った働き方を一緒に考えます。</p><span>info@cariconsoken.com<br>TEL 082-299-0758</span></div>
+    </div>
+  </div></div>
+</section>
+<footer>© キャリコン総研®　本診断は医学的な診断ではありません。</footer>
+
+<script>
+{
+const Q=[
+['A','人に頼むより、自分でやったほうが早いと思ってしまう'],
+['B','自分の予定より、人の都合を先に考えてしまう'],
+['C','70点の出来では、人に出すのが不安だ'],
+['D','頼まれごとを断るのが苦手だ'],
+['A','「手伝おうか」と言われても、つい「大丈夫です」と答える'],
+['B','疲れていても、まわりの空気や機嫌が気になって休めない'],
+['C','小さなミスでも、何日も引きずってしまう'],
+['D','「できる人」と思われていないと不安になる'],
+['A','困っていても、周りに相談するのは最後の手段だ'],
+['B','自分のために時間やお金を使うと、少し罪悪感がある'],
+['C','資料やメールを何度も見直さないと気がすまない'],
+['D','期待されると、無理をしてでも応えようとする']];
+const OPT=['まったくあてはまらない','あまりあてはまらない','どちらともいえない','ややあてはまる','とてもあてはまる'];
+const DIM={A:'抱え込み度',B:'自分後回し度',C:'完璧こだわり度',D:'期待応答度'};
+const T={
+A:{name:'背負いこみ職人タイプ',catch:'「自分でやったほうが早い」が口ぐせ',desc:'責任感が強く、仕事を最後までやり切る力があります。その反面、人に任せたり頼ったりするのが苦手で、気づけば仕事も悩みもひとりで抱えています。あなたが倒れると、実はまわりも困ってしまいます。',signs:['残業や持ち帰り仕事が当たり前になっている','「大丈夫？」と聞かれると反射的に「大丈夫」と答える','任せた仕事が気になって、結局自分でやり直す'],hints:['今週ひとつだけ、人に頼む仕事を決める','「6割できたら任せる」を合言葉にする','困りごとは小さいうちに、一言だけでも共有する'],msg:'頼ることは、相手を信じること。荷物をおろしても、あなたの価値は減りません。'},
+B:{name:'みんなの世話役タイプ',catch:'気づけば、自分のことはいつも最後',desc:'まわりの変化によく気づき、自然と手を差し伸べられる人です。チームの空気を支えている一方で、自分の疲れや希望はつい後回し。人を大切にするその力を、自分にも向けてあげる番です。',signs:['自分の予定より相手の都合を優先しがち','休んでいても誰かのことを考えている','自分のためにお金や時間を使うと落ち着かない'],hints:['カレンダーに「自分との予定」を先に入れる','1日1回「私はどうしたい？」と自分に聞く','気づかいは「全部」ではなく「ひとつ」に絞る'],msg:'あなたが満たされていると、まわりへのやさしさも長続きします。'},
+C:{name:'満点こだわりタイプ',catch:'100点じゃないと、出せない・落ち着かない',desc:'仕事の質に妥協しない、信頼される人です。ただ、すべてに満点を目指すと時間もエネルギーも足りなくなります。力を入れるところと抜くところを選ぶだけで、仕事はぐっと楽になります。',signs:['見直しに時間をかけすぎて締め切りがギリギリ','小さなミスを何日も思い出してしまう','人の仕事の粗も気になって疲れる'],hints:['仕事ごとに「合格ライン」を先に決める','70点で一度出して、意見をもらってから仕上げる','ミスは「次の手順」に書き換えて手放す'],msg:'完成度より、続けられること。肩の力を抜いた70点が、未来の100点を育てます。'},
+D:{name:'期待に応えすぎタイプ',catch:'頼まれると「はい」しか出てこない',desc:'まじめで誠実、まわりからの信頼が厚い人です。期待に応えることがやりがいになる一方、断れずに仕事が積み上がり、「できる人」であり続けることに疲れていませんか。',signs:['頼まれごとを断れず、予定がいつも満杯','評価が下がるのが怖くて弱音を吐けない','「期待外れ」と思われる場面を想像して不安になる'],hints:['即答せず「確認してお返事します」とひと呼吸おく','引き受ける前に「代わりに何を手放すか」を決める','「できません」ではなく「ここまでならできます」と伝える'],msg:'すべての期待に応えなくていい。あなたが選んだ期待に、心をこめて応えましょう。'},
+F:{name:'全力疾走タイプ',catch:'アクセル全開、ブレーキの場所を忘れがち',desc:'抱え込み・気づかい・こだわり・期待に応える力、どれもが強く働いています。高い成果を出せる一方で、このままのペースでは燃料切れが心配です。少しずつ力を抜く練習から始めましょう。',signs:['気づくと何週間も休んだ気がしない','やることリストが減るどころか増えていく','「休むこと」に罪悪感がある'],hints:['まずは1つだけ「やめること」を決める','1日10分、何もしない時間をつくる','信頼できる人に今の状況を話してみる'],msg:'走り続けるために、止まる時間を。脱力は、さぼりではなく次の一歩の準備です。'},
+R:{name:'しなやか脱力タイプ',catch:'力の入れどころ・抜きどころを知っている人',desc:'自分のペースを大切にしながら、必要なときにはしっかり力を出せる、バランスのよい働き方ができています。そのしなやかさは、まわりにもよい影響を与えています。',signs:['頼る・断る・任せるが自然にできている','休むことに罪悪感がない','完璧より、続けることを大事にしている'],hints:['今のやり方を言葉にして、チームに共有する','忙しい時期こそ、今のペースを守る','がんばりすぎている人に「脱力」をおすそ分けする'],msg:'あなたのしなやかさは、職場の財産です。その働き方を、まわりにも広げてください。'}};
+
+const $=id=>document.getElementById(id);
+let S={v:'start',i:0,a:[]};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+
+function show(v){S.v=v;for(const x of['start','about','quiz','result'])$(x).hidden=!(x===v||(v==='start'&&x==='about'));scrollTo(0,0);if(v==='quiz')drawQ();if(v==='result')drawR()}
+function drawQ(){
+  const q=Q[S.i];
+  $('qNum').textContent='Q'+(S.i+1);
+  $('qText').textContent=q[1];
+  $('count').textContent=(S.i+1)+' / '+Q.length;
+  $('prog').style.width=(S.i/Q.length*100)+'%';
+  $('backBtn').disabled=S.i===0;
+  $('opts').innerHTML=OPT.map((o,k)=>`<button class="opt${S.a[S.i]===k?' on':''}" data-k="${k}"><b>${k+1}</b>${o}</button>`).join('');
+}
+function score(){
+  const d={A:0,B:0,C:0,D:0};Q.forEach((q,i)=>d[q[0]]+=S.a[i]||0);
+  const tot=Object.values(d).reduce((a,b)=>a+b,0);
+  let key;
+  if(tot<=16)key='R';
+  else if(Object.values(d).every(x=>x>=8))key='F';
+  else key=Object.keys(d).reduce((m,k)=>d[k]>d[m]?k:m,'A');
+  return{d,pct:Math.round(tot/48*100),key};
+}
+function drawR(){
+  const r=score(),t=T[r.key];
+  $('rName').textContent=t.name;$('rCatch').textContent=t.catch;
+  $('rPct').textContent=r.pct;
+  $('rLevel').textContent=r.pct<34?'ゆるやか ─ 上手に力を抜けています':r.pct<67?'やや力みぎみ ─ 少し肩の力を抜いてみましょう':'かなり力みぎみ ─ 今こそ脱力のタイミングです';
+  const mx=Math.max(...Object.values(r.d));
+  $('rDims').innerHTML=Object.keys(DIM).map(k=>`<div class="dim${r.d[k]===mx&&r.key!=='R'?' top':''}"><b>${DIM[k]}</b><div class="t"><i style="width:0" data-w="${Math.round(r.d[k]/12*100)}"></i></div><span>${Math.round(r.d[k]/12*100)}%</span></div>`).join('');
+  $('rDesc').textContent=t.desc;
+  $('rSigns').innerHTML=t.signs.map(s=>`<li>${esc(s)}</li>`).join('');
+  $('rHints').innerHTML=t.hints.map((s,i)=>`<li><b>${i+1}</b><span>${esc(s)}</span></li>`).join('');
+  $('rMsg').textContent=t.msg;
+  $('shareText').value=`私の脱力キャリアタイプは「${t.name}」でした！\n力み度は${r.pct}%。\n${t.catch}\n\nあなたも3分でチェックしてみて👇\n#脱力キャリア診断 #脱力キャリア #キャリコン総研\n\n📕『脱力キャリア 自分を後回しにする働き方をやめよう』\nhttps://www.amazon.co.jp/dp/4868510932`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{$('rBar').style.width=r.pct+'%';document.querySelectorAll('#rDims i').forEach(e=>e.style.width=e.dataset.w+'%')}));
+}
+$('goBtn').addEventListener('click',()=>{S.i=0;S.a=[];show('quiz')});
+$('opts').addEventListener('click',e=>{
+  const b=e.target.closest('.opt');if(!b)return;
+  S.a[S.i]=+b.dataset.k;
+  document.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));
+  setTimeout(()=>{if(S.i<Q.length-1){S.i++;drawQ()}else show('result')},220);
+});
+$('backBtn').addEventListener('click',()=>{if(S.i>0){S.i--;drawQ()}});
+$('retryBtn').addEventListener('click',()=>{S={v:'start',i:0,a:[]};show('start')});
+$('copyBtn').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText($('shareText').value);$('copyBtn').textContent='コピーしました'}
+  catch{$('shareText').select();$('copyBtn').textContent='選択しました。長押しでコピー'}
+  setTimeout(()=>$('copyBtn').textContent='テキストをコピー',2200);
+});
+addEventListener('keydown',e=>{if(S.v==='quiz'&&e.key>='1'&&e.key<='5'){const b=document.querySelector(`.opt[data-k="${e.key-1}"]`);b&&b.click()}});
+
+const h=window.claude?.hot;
+h?.snapshot?.(()=>S);
+const start=d=>{if(d&&d.v){S={v:d.v,i:d.i|0,a:Array.isArray(d.a)?d.a:[]}}show(S.v)};
+h?.ready?h.ready(start):start(h?.data??{});
+}
+</script>
+</body>
+</html>
