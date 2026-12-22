@@ -29,7 +29,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ord);outline-offset
 #start .brand{font-size:14px;opacity:.9}
 #start h1{font-size:clamp(38px,9vw,54px);font-weight:900;letter-spacing:.02em}
 #start .lead{font-size:18px;margin:4px 0 0}
-#start svg{width:min(380px,88vw);height:auto;margin:10px auto 4px;display:block}
+#start .hero{width:min(221px,70vw);height:auto;margin:10px auto 4px;display:block}
 .go{background:#f59a23;color:#1d1200;font-weight:700;font-size:19px;padding:16px 40px;border-radius:999px;min-height:56px;justify-self:center;box-shadow:0 6px 0 #c96a00;transition:transform .15s}
 .go:hover{transform:translateY(-2px)}
 #start h1{color:#0f2a30}
@@ -45,28 +45,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ord);outline-offset
     <div class="brand">キャリコン総研®</div>
     <h1>脱力キャリア診断</h1>
     <p class="lead">がんばりすぎのクセ、3分でチェック</p>
-    <svg viewBox="0 0 360 240" aria-hidden="true">
-      <defs>
-        <radialGradient id="eg" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#fff6e6"/><stop offset="1" stop-color="#f6dfb8"/></radialGradient>
-      </defs>
-      <circle cx="248" cy="92" r="70" fill="#f59a23"/>
-      <circle cx="248" cy="92" r="96" fill="none" stroke="#f59a23" stroke-width="2" opacity=".45"/>
-      <path d="M0 214 Q90 196 180 210 T360 206 V240 H0Z" fill="#45b3c4"/>
-      <line x1="54" y1="214" x2="54" y2="96" stroke="#0f2a30" stroke-width="4" stroke-linecap="round"/>
-      <line x1="306" y1="214" x2="306" y2="96" stroke="#0f2a30" stroke-width="4" stroke-linecap="round"/>
-      <path d="M54 104 Q180 200 306 104" fill="none" stroke="#0f2a30" stroke-width="2" opacity=".5"/>
-      <path d="M54 104 Q180 214 306 104 L306 112 Q180 222 54 112Z" fill="#ffffff" opacity=".95"/>
-      <g transform="translate(178 124) rotate(-74)">
-        <path d="M0 -50 C30 -50 44 -6 44 14 C44 40 24 54 0 54 C-24 54 -44 40 -44 14 C-44 -6 -30 -50 0 -50Z" fill="url(#eg)"/>
-      </g>
-      <g fill="none" stroke="#0f2a30" stroke-width="3" stroke-linecap="round">
-        <path d="M150 116 q7 6 14 0"/>
-        <path d="M174 110 q7 6 14 0"/>
-        <path d="M166 132 q5 3 10 -1"/>
-      </g>
-      <ellipse cx="148" cy="128" rx="7" ry="4" fill="#f59a23" opacity=".55"/>
-      <ellipse cx="194" cy="120" rx="7" ry="4" fill="#f59a23" opacity=".55"/>
-    </svg>
+    <img class="hero" src="hero.png" alt="書籍『脱力キャリア』の表紙に描かれた、働く6人のイラスト" width="221" height="347">
     <button class="go" id="goBtn">診断をはじめる</button>
     <div class="meta">全12問・約3分・登録不要</div>
   </div>
