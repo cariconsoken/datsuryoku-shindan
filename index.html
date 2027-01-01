@@ -101,7 +101,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ord);outline-offset
 #result .hero .wrap{padding-block:34px 40px;display:grid;gap:10px;justify-items:center}
 #result .kicker{font-size:15px;opacity:.92}
 #rName{font-size:clamp(34px,8vw,50px);font-weight:900}
+#rName span{display:inline-block}
+#rName.mix{font-size:clamp(25px,6.4vw,40px)}
 #rCatch{font-size:18px;margin:0}
+#rDesc{white-space:pre-line}
 .gauge{width:min(300px,80vw);display:grid;gap:6px;margin-top:10px}
 .gauge .num{color:#0f2a30;font-family:"Zen Maru Gothic";font-weight:900;font-size:52px;line-height:1}
 .gauge .num small{font-size:20px}
@@ -159,7 +162,7 @@ footer{padding:24px 20px 40px;text-align:center;font-size:13px;color:var(--sub)}
   </div></div>
   <div class="sec"><div class="wrap"><h3>もっと脱力したい方へ</h3>
     <div class="next">
-      <div><strong>YouTube「聞かせて佐野先生」</strong><p>毎週木曜配信。働き方やキャリアの悩みに答えます。</p><a href="https://www.youtube.com/@cariconsoken">キャリコン総研®ch を見る</a></div>
+      <div><strong>YouTube「聞かせて佐野先生」</strong><p>主に木曜に配信。働き方やキャリアの悩みに答えます。</p><a href="https://www.youtube.com/@cariconsoken">キャリコン総研®ch を見る</a></div>
       <div><strong>キャリア相談（オンライン可）</strong><p>結果をもとに、あなたに合った働き方を一緒に考えます。</p><span>info@cariconsoken.com<br>TEL 082-299-0758</span></div>
     </div>
   </div></div>
@@ -208,19 +211,32 @@ function drawQ(){
 function score(){
   const d={A:0,B:0,C:0,D:0};Q.forEach((q,i)=>d[q[0]]+=S.a[i]||0);
   const tot=Object.values(d).reduce((a,b)=>a+b,0);
-  let key;
-  if(tot<=16)key='R';
-  else if(Object.values(d).every(x=>x>=8))key='F';
-  else key=Object.keys(d).reduce((m,k)=>d[k]>d[m]?k:m,'A');
-  return{d,pct:Math.round(tot/48*100),key};
+  const v=Object.values(d),mx=Math.max(...v);
+  let keys;
+  if(tot<=16&&mx<=6)keys=['R'];                                  // 全体が低く、突出した傾向もない
+  else if(tot>=32&&v.filter(x=>x>=8).length>=3)keys=['F'];       // 全体が高く、3つ以上の傾向が強い
+  else keys=Object.keys(d).filter(k=>d[k]===mx);                 // 一番高い傾向(同点なら複合タイプ)
+  return{d,pct:Math.round(tot/48*100),keys};
+}
+// 同点のときは、該当するタイプを公平に組み合わせて表示する
+function typeOf(keys){
+  if(keys.length===1)return{...T[keys[0]],parts:[T[keys[0]].name]};
+  const ts=keys.map(k=>T[k]),n=ts.length,short=ts.map(t=>t.name.replace(/タイプ$/,'')),per=n===2?2:1;
+  const parts=n===4?['4つのクセの','ミックスタイプ']:short.map((x,i)=>i<n-1?x+'×':x+'タイプ');
+  return{parts,name:parts.join(''),
+    catch:n+'つのクセが、同じくらいの強さで出ています',
+    desc:n===2?ts.map((t,i)=>'【'+short[i]+'】\n'+t.desc).join('\n\n')
+      :'ひとつに偏らず、次のクセが同じくらい出ています。場面によって、顔を出すクセが変わるかもしれません。\n\n'+ts.map((t,i)=>'・'+short[i]+'：'+t.catch).join('\n'),
+    signs:ts.flatMap(t=>t.signs.slice(0,per)),hints:ts.flatMap(t=>t.hints.slice(0,per)),
+    msg:'一度に全部を変えなくて大丈夫。いちばん気になるものをひとつだけ選んで、力を抜いてみましょう。'};
 }
 function drawR(){
-  const r=score(),t=T[r.key];
-  $('rName').textContent=t.name;$('rCatch').textContent=t.catch;
+  const r=score(),t=typeOf(r.keys);
+  $('rName').innerHTML=t.parts.map(x=>`<span>${esc(x)}</span>`).join('');$('rName').classList.toggle('mix',r.keys.length>1);$('rCatch').textContent=t.catch;
   $('rPct').textContent=r.pct;
-  $('rLevel').textContent=r.pct<34?'ゆるやか ─ 上手に力を抜けています':r.pct<67?'やや力みぎみ ─ 少し肩の力を抜いてみましょう':'かなり力みぎみ ─ 今こそ脱力のタイミングです';
+  $('rLevel').textContent=r.keys[0]==='R'?'ゆるやか ─ 上手に力を抜けています':r.pct<34?'全体はゆるやか ─ ただし一部に力みのクセがあります':r.pct<67?'やや力みぎみ ─ 少し肩の力を抜いてみましょう':'かなり力みぎみ ─ 今こそ脱力のタイミングです';
   const mx=Math.max(...Object.values(r.d));
-  $('rDims').innerHTML=Object.keys(DIM).map(k=>`<div class="dim${r.d[k]===mx&&r.key!=='R'?' top':''}"><b>${DIM[k]}</b><div class="t"><i style="width:0" data-w="${Math.round(r.d[k]/12*100)}"></i></div><span>${Math.round(r.d[k]/12*100)}%</span></div>`).join('');
+  $('rDims').innerHTML=Object.keys(DIM).map(k=>`<div class="dim${r.d[k]===mx&&r.keys[0]!=='R'?' top':''}"><b>${DIM[k]}</b><div class="t"><i style="width:0" data-w="${Math.round(r.d[k]/12*100)}"></i></div><span>${Math.round(r.d[k]/12*100)}%</span></div>`).join('');
   $('rDesc').textContent=t.desc;
   $('rSigns').innerHTML=t.signs.map(s=>`<li>${esc(s)}</li>`).join('');
   $('rHints').innerHTML=t.hints.map((s,i)=>`<li><b>${i+1}</b><span>${esc(s)}</span></li>`).join('');
